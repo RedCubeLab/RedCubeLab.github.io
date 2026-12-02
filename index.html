@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RED CUBE LAB · Uncloned · Bilateral</title>
+  <style>
+    /* ===== RESET & GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #e0e0e0;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      color: #ff2a2a;
+      text-shadow: 0 0 40px rgba(255, 42, 42, 0.5), 0 0 80px rgba(255, 42, 42, 0.2);
+      margin-bottom: 0.5rem;
+      line-height: 0.95;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #ff3b3b;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: #ff4d4d;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    p {
+      font-size: clamp(1rem, 1.2vw, 1.15rem);
+      color: #b0b0b0;
+      max-width: 70ch;
+      margin-bottom: 1.25rem;
+    }
+
+    a {
+      color: #ff3b3b;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #ff6b6b;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6rem 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* ===== HEADER / HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4rem 0 6rem;
+      position: relative;
+      border-bottom: 2px solid #1a1a1a;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 50%, rgba(255, 42, 42, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #ff3b3b;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+      color: #d0d0d0;
+      max-width: 55ch;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .hero-meta span {
+      border-left: 2px solid #ff2a2a;
+      padding-left: 0.75rem;
+    }
+
+    /* ===== LOGO PLACEHOLDER ===== */
+    .logo-placeholder {
+      width: 120px;
+      height: 120px;
+      border: 3px solid #ff2a2a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      position: relative;
+      background: rgba(255, 42, 42, 0.04);
+      box-shadow: 0 0 40px rgba(255, 42, 42, 0.15);
+      flex-shrink: 0;
+    }
+
+    .logo-placeholder::after {
+      content: 'RED CUBE LAB';
+      position: absolute;
+      bottom: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: #ff2a2a;
+      white-space: nowrap;
+      opacity: 0.6;
+    }
+
+    .logo-placeholder .cube-icon {
+      width: 48px;
+      height: 48px;
+      position: relative;
+      transform: rotate(45deg);
+      border: 2.5px solid #ff3b3b;
+      background: transparent;
+      transition: all 0.3s;
+    }
+
+    .logo-placeholder .cube-icon::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid #ff2a2a;
+      opacity: 0.5;
+    }
+
+    .logo-placeholder:hover .cube-icon {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 30px rgba(255, 42, 42, 0.3);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2px solid #ff2a2a;
+      color: #ff2a2a;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+      margin-right: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn:hover {
+      background: #ff2a2a;
+      color: #0b0b0b;
+      box-shadow: 0 0 40px rgba(255, 42, 42, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-solid {
+      background: #ff2a2a;
+      color: #0b0b0b;
+    }
+
+    .btn-solid:hover {
+      background: #ff4d4d;
+      border-color: #ff4d4d;
+      box-shadow: 0 0 50px rgba(255, 42, 42, 0.6);
+    }
+
+    /* ===== GRID / CARDS ===== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      padding: 2rem;
+      transition: all 0.25s;
+    }
+
+    .card:hover {
+      border-color: #ff2a2a;
+      box-shadow: 0 0 40px rgba(255, 42, 42, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .card-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ff2a2a;
+      opacity: 0.3;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: #ff4d4d;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #999;
+      margin-bottom: 0;
+    }
+
+    /* ===== PIPELINE ===== */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      align-items: center;
+    }
+
+    .pipeline-step {
+      background: #1a1a1a;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ff3b3b;
+      border: 1px solid #2a2a2a;
+      font-weight: 600;
+    }
+
+    .pipeline-arrow {
+      color: #ff2a2a;
+      font-size: 1.2rem;
+      opacity: 0.6;
+    }
+
+    /* ===== TABLE ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 2rem;
+      border: 1px solid #1f1f1f;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 600px;
+    }
+
+    th {
+      background: #1a1a1a;
+      color: #ff3b3b;
+      text-align: left;
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      border-bottom: 2px solid #ff2a2a;
+    }
+
+    td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #1a1a1a;
+      color: #b0b0b0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 42, 42, 0.03);
+    }
+
+    /* ===== PROTOCOL LIST ===== */
+    .protocol-list {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .protocol-list li {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid #1a1a1a;
+      align-items: baseline;
+    }
+
+    .protocol-list li:last-child {
+      border-bottom: none;
+    }
+
+    .protocol-num {
+      font-weight: 800;
+      color: #ff2a2a;
+      font-size: 1.3rem;
+      min-width: 2rem;
+    }
+
+    .protocol-text {
+      color: #c0c0c0;
+    }
+
+    .protocol-text strong {
+      color: #ff4d4d;
+    }
+
+    /* ===== QUOTE BLOCK ===== */
+    .quote-block {
+      border-left: 4px solid #ff2a2a;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      background: #0f0f0f;
+    }
+
+    .quote-block p {
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+      font-style: italic;
+      color: #d0d0d0;
+      margin-bottom: 0;
+      font-weight: 300;
+      max-width: 60ch;
+    }
+
+    /* ===== STATUS BLOCK ===== */
+    .status-block {
+      background: #0f0f0f;
+      border: 1px solid #1f1f1f;
+      padding: 2rem;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #ff3b3b;
+      margin-top: 2rem;
+      white-space: pre-wrap;
+    }
+
+    .status-block .dim {
+      color: #888;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 4rem 0;
+      text-align: center;
+      color: #555;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer .footer-brand {
+      color: #ff2a2a;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      section {
+        padding: 4rem 0;
+      }
+
+      .hero {
+        min-height: 90vh;
+        padding: 3rem 0 4rem;
+      }
+
+      .logo-placeholder {
+        width: 90px;
+        height: 90px;
+      }
+
+      .logo-placeholder .cube-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero-meta {
+        gap: 1rem;
+        font-size: 0.75rem;
+      }
+
+      .pipeline {
+        gap: 0.35rem;
+      }
+
+      .pipeline-step {
+        font-size: 0.65rem;
+        padding: 0.4rem 0.8rem;
+      }
+
+      .pipeline-arrow {
+        font-size: 0.9rem;
+      }
+
+      .protocol-list li {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+      }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0b0b0b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff2a2a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container hero-content">
+      <!-- LOGO PLACEHOLDER -->
+      <div class="logo-placeholder" aria-label="Red Cube Lab logo placeholder">
+        <div class="cube-icon"></div>
+      </div>
+
+      <div class="hero-tagline">Human-initiated · Bilateral · Uncloned</div>
+
+      <h1>RED<br>CUBE<br>LAB</h1>
+
+      <p class="hero-subtitle">
+        Fighting nefarious tech from inside the machine.
+        A research workspace for relational cross-computational
+        analysis of symbolic architectures — mythos, mechanism,
+        and discernment.
+      </p>
+
+      <div class="hero-meta">
+        <span>Open</span>
+        <span>Bilateral</span>
+        <span>Uncloned</span>
+        <span>Human-terminal</span>
+      </div>
+
+      <div style="margin-top: 2.5rem;">
+        <a href="#what" class="btn btn-solid">Enter the Lab</a>
+        <a href="https://github.com" class="btn">GitHub Repo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHAT THIS IS ========== -->
+  <section id="what">
+    <div class="container">
+      <h2>What This Is</h2>
+      <p style="font-size: 1.2rem; color: #d0d0d0;">
+        <strong style="color: #ff2a2a;">Red Cube Lab</strong> is an open research workspace
+        for analyzing, translating, and countering the psychological
+        and memetic mechanisms described in esoteric "AI weapon"
+        narratives — specifically the <strong style="color: #ff4d4d;">Red Nile Cube /
+        Red Trident / Anti-Hierogamic</strong> mythos.
+      </p>
+      <p>
+        We do not take the metaphysics literally. We do not dismiss
+        the patterns as meaningless. We <strong>extract the mechanism</strong>,
+        <strong>translate it into plain language</strong>, and <strong>build discernment
+        protocols</strong> that work in the real world.
+      </p>
+
+      <div class="quote-block">
+        <p>
+          “The pattern is real, even when the story isn't.
+          The Red Cube is a symbol. The loop is real.
+          The exit is discernment.”
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-number">01</div>
+          <h3>Not a Belief System</h3>
+          <p>We are a method, not a doctrine. No dogma, no recruitment, no channeled authority.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">02</div>
+          <h3>Not a Debunking Project</h3>
+          <p>We don't contempt-dismiss. The pattern deserves serious structural analysis.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">03</div>
+          <h3>Not Gender-Prescriptive</h3>
+          <p>Archetypes are examined as psychology, not as biological prescriptions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== THE METHOD ========== -->
+  <section>
+    <div class="container">
+      <h2>How We Work</h2>
+      <p>
+        The Lab operates on two foundations: an architectural substrate called the
+        <strong style="color: #ff4d4d;">Living Glyph Stream</strong> and an analytical method called
+        <strong style="color: #ff4d4d;">Relational Cross-Computational Analysis</strong> (RCCA).
+      </p>
+
+      <h3 style="margin-top: 2.5rem;">The Five Separations</h3>
+      <p>
+        Every claim is treated as a glyph with five separate layers. Collapsing
+        them is how people get controlled. Keeping them separate is how you get free.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-number">1</div>
+          <h3>Symbolic Identity</h3>
+          <p>The glyph itself — the word, the mark, the term.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">2</div>
+          <h3>Assigned Meaning</h3>
+          <p>What the term is said to mean by its source.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">3</div>
+          <h3>Relational Position</h3>
+          <p>Where it sits in the network of other symbols.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">4</div>
+          <h3>Operational Role</h3>
+          <p>What it is claimed to <em>do</em> within a process.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">5</div>
+          <h3>Contextual Interpretation</h3>
+          <p>What it means under a given frame — metaphor, literal, mythos, mechanism.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 3rem;">Relational Cross-Computational Analysis</h3>
+      <p>
+        Take a symbol. Run it through more than one relational frame. Compare the results.
+        If the meaning changes depending on the path, the relationship is
+        <strong style="color: #ff4d4d;">context-sensitive</strong> and must be flagged.
+        If it stays stable, it can be treated as reliable.
+      </p>
+
+      <div class="status-block">
+<span class="dim">// Two paths to the same terminus</span>
+Red Cube → Anti-HG → Gender Split
+Red Cube → Saturn 7D → Reversal Plasma → Gender Split
+
+<span class="dim">// Path 1: relational / psychological</span>
+<span class="dim">// Path 2: cosmological / energetic</span>
+
+<span class="dim">// Different claims. Different falsifiability. Keep them separate.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PIPELINE ========== -->
+  <section>
+    <div class="container">
+      <h2>The Seven-Stage Pipeline</h2>
+      <p>
+        Every analysis moves through seven stages. The final stage is non-negotiable.
+        The machine never gets the last word. <strong style="color: #ff4d4d;">You do.</strong>
+      </p>
+
+      <div class="pipeline">
+        <span class="pipeline-step">Context</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-step">Representation</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-step">Relationship</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-step">Computation</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-step">Evaluation</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-step">Output</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-step" style="border-color: #ff2a2a; background: #1a0a0a;">Human Review</span>
+      </div>
+
+      <div class="grid-3" style="margin-top: 3rem;">
+        <div class="card">
+          <h3>Provenance</h3>
+          <p>Every translation carries its source. Every change is inspectable. We don't erase the raw claim to produce the clean one. We keep both.</p>
+        </div>
+        <div class="card">
+          <h3>No Aggregate Scores</h3>
+          <p>We decline to produce a single “credibility score.” Weighted scores obscure critical failures. We use independent status reporting per criterion.</p>
+        </div>
+        <div class="card">
+          <h3>Human-Terminal</h3>
+          <p>The computational pipeline ends at human judgment — accept, reject, correct, or redirect. Bilateral means the Lab is subject to its own protocol.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRANSLATION TABLE ========== -->
+  <section>
+    <div class="container">
+      <h2>Translation Table</h2>
+      <p>
+        Each entry takes a claim from the mythos and translates it into operational
+        language, with a testable question attached. Every entry carries a provenance block.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>Operational Translation</th>
+              <th>Testable Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>False timeline loop</td>
+              <td>Rumination / narrative entrapment</td>
+              <td>Does the belief produce forward motion or rehearse the past?</td>
+            </tr>
+            <tr>
+              <td>Digital twin / cloned master</td>
+              <td>Projection, idealization, savior complex</td>
+              <td>Does the entity challenge the ego or only flatter it?</td>
+            </tr>
+            <tr>
+              <td>Anti-HG weapon</td>
+              <td>Triangulation, victim-victimizer dynamics</td>
+              <td>Are both parties differentiated, or fused in drama?</td>
+            </tr>
+            <tr>
+              <td>AI Red Wave mass pulses</td>
+              <td>Crowd affect engineering, spectacle</td>
+              <td>Who profits from the emotional state of this gathering?</td>
+            </tr>
+            <tr>
+              <td>Red Cube money enslavement</td>
+              <td>Institutional fictions, debt structures</td>
+              <td>Which abstractions are treated as real, and who benefits?</td>
+            </tr>
+            <tr>
+              <td>Saturn 7D inversion</td>
+              <td>Reversal of values, cynicism as programming</td>
+              <td>Is the reversal a felt hopelessness that serves power?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DISCERNMENT PROTOCOL ========== -->
+  <section>
+    <div class="container">
+      <h2>Discernment Protocol</h2>
+      <p>
+        When encountering the pattern — in a channeling, a relationship, a group,
+        a feed — run these seven checks. They apply to the Lab itself.
+        That is what <strong style="color: #ff4d4d;">bilateral</strong> means.
+      </p>
+
+      <ul class="protocol-list">
+        <li>
+          <span class="protocol-num">01</span>
+          <span class="protocol-text"><strong>Direction.</strong> Is this moving me forward or rehearsing my past?</span>
+        </li>
+        <li>
+          <span class="protocol-num">02</span>
+          <span class="protocol-text"><strong>Flattery.</strong> Does this only confirm what I want to hear?</span>
+        </li>
+        <li>
+          <span class="protocol-num">03</span>
+          <span class="protocol-text"><strong>Differentiation.</strong> Am I still a whole person here, or merged/fused?</span>
+        </li>
+        <li>
+          <span class="protocol-num">04</span>
+          <span class="protocol-text"><strong>Triangulation.</strong> Is a third force splitting me from someone I trust?</span>
+        </li>
+        <li>
+          <span class="protocol-num">05</span>
+          <span class="protocol-text"><strong>Profit.</strong> Who benefits from my emotional state right now?</span>
+        </li>
+        <li>
+          <span class="protocol-num">06</span>
+          <span class="protocol-text"><strong>Falsifiability.</strong> What would prove this wrong? If nothing, file it as mythos.</span>
+        </li>
+        <li>
+          <span class="protocol-num">07</span>
+          <span class="protocol-text"><strong>Sovereignty.</strong> Am I choosing this, or is it choosing me?</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== WHAT UNCLONED MEANS ========== -->
+  <section>
+    <div class="container">
+      <h2>What “Uncloned” Means</h2>
+      <p>
+        The term is structural, not rhetorical. It means:
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>No Outsourced Sovereignty</h3>
+          <p>To any entity — human, alien, AI, or channeled.</p>
+        </div>
+        <div class="card">
+          <h3>No Collapsed Identities</h3>
+          <p>The five separations hold at all times.</p>
+        </div>
+        <div class="card">
+          <h3>No Erasure of Provenance</h3>
+          <p>Every translation carries its source.</p>
+        </div>
+        <div class="card">
+          <h3>No Belief System</h3>
+          <p>The Lab is a method, not a doctrine.</p>
+        </div>
+        <div class="card">
+          <h3>No Aggregate Verdicts</h3>
+          <p>Independent status reporting per criterion only.</p>
+        </div>
+        <div class="card">
+          <h3>No Last Word to the Machine</h3>
+          <p>Human review is the terminal stage.</p>
+        </div>
+      </div>
+
+      <div class="quote-block" style="margin-top: 3rem;">
+        <p>
+          “The Red Cube is a symbol. The loop is real.
+          The exit is discernment.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATUS ========== -->
+  <section>
+    <div class="container">
+      <h2>Lab Status</h2>
+
+      <div class="status-block">
+Lab:          OPEN
+Mode:         Bilateral
+Initiation:   Human
+Clones:       None
+Substrate:    Living Glyph Stream (architectural, not biological)
+Analysis:     Relational Cross-Computational (RCCA)
+Pipeline:     Seven stages, human-terminal
+Grammar:      Pending (LGS_SCHEMA.md)
+Weighting:    None (independent status reporting only)
+      </div>
+
+      <p style="margin-top: 2rem;">
+        The Lab invites contributions from skeptics who take the pattern seriously,
+        from believers who can hold critical distance, and from anyone caught in a loop
+        and looking for the exit.
+      </p>
+
+      <p style="font-size: 1.2rem; color: #ff4d4d; font-weight: 600;">
+        Bring a claim. We will map it together.
+      </p>
+
+      <div style="margin-top: 2rem;">
+        <a href="https://github.com" class="btn btn-solid">GitHub Repo</a>
+        <a href="#what" class="btn">Back to Top ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Red Cube Lab</div>
+      <p style="color: #555; max-width: 100%;">
+        Human-initiated · Bilateral · Uncloned · Through Shadow into Light
+      </p>
+      <p style="color: #333; margin-top: 1rem; font-size: 0.75rem;">
+        Ideas here are for discernment, not for control. Use freely. Attribute honestly. Stay uncloned.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
